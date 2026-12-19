@@ -2,32 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Real Estate Calculator - v1.70.3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Real Estate Calculator - v1.71</title>
     
-    <meta name="theme-color" content="#92a3e1">
+    <meta name="theme-color" content="#e6ebf5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Real Estate Calc">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RE Calc">
     
     <link rel="icon" type="image/png" href="https://cdn3d.iconscout.com/3d/premium/thumb/house-with-financial-calculator-3d-icon-png-download-14089504.png">
     <link rel="apple-touch-icon" href="https://cdn3d.iconscout.com/3d/premium/thumb/house-with-financial-calculator-3d-icon-png-download-14089504.png">
     
-    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlJlYWwgRXN0YXRlIENhbGN1bGF0b3IiLAogICJzaG9ydF9uYW1lIjogIlJFIENhbGMiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y0ZjZmOSIsCiAgInRoZW1lX2NvbG9yIjogIiM5MmEzZTEiLAogICJuZXdfdmVyc2lvbiI6ICIxLjY2IiwKICAgImljb25zIgwKICAgIHsKICAgICAgInNyYyI6ICJodHRwczovL2NkbjNkLmljb25zY291dC5jb20vM2QvcHJlbWl1bS90aHVtYi9ob3VzZS13aXRoLWZpbmFuY2lhbC1jYWxjdWxhdG9yfmNkbi1kb3dubG9hZC0xNDA4OTUwNC5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXMaskYWJsZSIKICAgIH0KICBfCn0=">
+    <!-- Gilroy Font Family via CDN -->
+    <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+    
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlJlYWwgRXN0YXRlIENhbGN1bGF0b3IiLAogICJzaG9ydF9uYW1lIjogIlJFIENhbGMiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2U2ZWJmNSIsCiAgInRoZW1lX2NvbG9yIjogIiNlNmViZjUiLAogICJuZXdfdmVyc2lvbiI6ICIxLjcxIgp9">
 
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            font-family: 'Gilroy-Medium', 'Gilroy-Regular', 'Gilroy', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
             -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            user-select: none;
-            border-radius: 0px !important; /* UNIVERSAL SHARP EDGES */
         }
         
-        input, textarea {
+        input, textarea, select {
+            font-family: 'Gilroy-SemiBold', 'Gilroy-Medium', 'Gilroy', sans-serif;
             -webkit-user-select: text;
             user-select: text;
         }
@@ -43,45 +45,60 @@
         }
         
         :root {
-            --brand-color: #92a3e1;
-            --brand-dark: #5b6ca8;
-            --brand-light: #f0f3ff;
-            --bg-main: #f4f6fa;
-            --card-bg: #ffffff;
+            --bg-main: #e6ebf5;
+            --surface: #e6ebf5;
+            --shadow-dark: #c5cddc;
+            --shadow-light: #ffffff;
             --text-main: #1e293b;
-            --text-muted: #475569;
-            --excel-border: #cbd5e1;
-            --excel-focus: #4f46e5;
+            --text-muted: #64748b;
+            --accent: #4f46e5;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --whatsapp: #16a34a;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --neu-out: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+            --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+            --neu-in: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+            --neu-in-sm: inset 2.5px 2.5px 5px var(--shadow-dark), inset -2.5px -2.5px 5px var(--shadow-light);
+        }
+
+        html, body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.38;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            min-height: 100vh;
         }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.4;
-            overflow-x: hidden;
-            touch-action: pan-x pan-y;
+            padding-bottom: max(28px, env(safe-area-inset-bottom));
         }
 
+        /* Splash Screen */
         #custom-splash-screen {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             background-color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 999999;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
             opacity: 1;
             visibility: visible;
         }
         .splash-frame {
-            width: 414px;
-            height: 736px;
-            max-width: 100%;
-            max-height: 100%;
+            width: 100%;
+            height: 100%;
+            max-width: 430px;
+            max-height: 860px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -93,433 +110,726 @@
             object-fit: contain;
             display: block;
         }
-        
+
+        /* One-Time What's New Modal */
+        #whats-new-modal {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999990;
+            padding: 18px;
+        }
+        #whats-new-modal.visible {
+            display: flex;
+            animation: fadeIn 0.22s ease-out;
+        }
+        .whats-new-card {
+            width: 100%;
+            max-width: 360px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .wn-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(197, 205, 220, 0.65);
+        }
+        .wn-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .wn-kicker {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.68rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .wn-title {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 1.12rem;
+            color: var(--text-main);
+        }
+        .wn-badge {
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+        .wn-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .wn-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            box-shadow: var(--neu-out-sm);
+            border-radius: var(--radius-sm);
+            padding: 11px 13px;
+        }
+        .wn-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+        .wn-text {
+            font-family: 'Gilroy-SemiBold', 'Gilroy', sans-serif;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+        .wn-btn {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            box-shadow: 4px 4px 10px rgba(79, 70, 229, 0.28), -3px -3px 8px var(--shadow-light);
+            padding: 12px 16px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.14s ease;
+        }
+        .wn-btn:active {
+            transform: scale(0.985);
+            opacity: 0.92;
+        }
+
+        /* Compact Premium Header */
         header {
-            background-color: var(--card-bg);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            padding: 10px 20px;
+            background-color: var(--surface);
+            box-shadow: 0 4px 12px var(--shadow-dark);
+            padding: 10px 16px;
+            padding-top: max(10px, env(safe-area-inset-top));
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid var(--excel-border);
         }
         .branding {
             display: flex;
             align-items: center;
             gap: 10px;
+            cursor: pointer;
+            min-width: 0;
+        }
+        .logo-container {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: var(--neu-out-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            flex-shrink: 0;
         }
         .logo-container img {
-            height: 32px;
-            width: auto;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             display: block;
         }
         .app-name-title {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 1.05rem;
             color: var(--text-main);
             letter-spacing: -0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .version-tag {
-            background-color: var(--brand-light);
-            color: var(--brand-dark);
-            padding: 1px 6px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            border: 1px solid var(--brand-color);
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            color: var(--accent);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.03em;
+            flex-shrink: 0;
         }
 
         .container {
+            width: 100%;
             max-width: 1000px;
-            margin: 15px auto;
-            padding: 0 12px;
+            margin: 16px auto;
+            padding: 0 14px;
         }
 
+        /* Dashboard */
         .dashboard-wrapper {
-            animation: fadeIn 0.25s ease-in-out;
+            animation: fadeIn 0.22s ease-out;
         }
         .dashboard-heading {
-            font-size: 1rem;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            margin-bottom: 12px;
-            font-weight: 700;
+            margin-bottom: 14px;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.08em;
+            padding-left: 2px;
         }
-        
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 0px; 
-            border-top: 1px solid var(--excel-border);
-            border-left: 1px solid var(--excel-border);
+            gap: 16px;
         }
         .tool-card {
-            background: var(--card-bg);
-            border-right: 1px solid var(--excel-border);
-            border-bottom: 1px solid var(--excel-border);
-            padding: 25px 15px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--neu-out);
+            padding: 22px 12px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            gap: 12px;
-            transition: all 0.2s;
+            gap: 11px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            border: none;
+            width: 100%;
         }
         .tool-card:hover {
-            background-color: var(--brand-light);
-            box-shadow: inset 0 0 0 1px var(--excel-focus);
+            transform: translateY(-2px);
+        }
+        .tool-card:active {
+            transform: translateY(1px);
+            box-shadow: var(--neu-in);
+        }
+        .tool-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 15px;
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
         }
         .tool-card img {
-            width: 46px;
-            height: 46px;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
         .tool-card h3 {
-            font-size: 0.88rem;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.86rem;
             color: var(--text-main);
-            font-weight: 700;
+            line-height: 1.2;
         }
 
+        /* Tool Sections */
         .tool-section {
-            background: var(--card-bg);
-            padding: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            margin-bottom: 20px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--neu-out);
+            padding: 18px;
+            margin-bottom: 18px;
             display: none;
-            border: 1px solid var(--excel-border);
-            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
         }
-        
         .section-title {
-            font-size: 1.1rem;
-            color: var(--text-main);
-            margin-bottom: 15px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--excel-border);
-            padding-bottom: 8px;
-            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(197, 205, 220, 0.55);
+            gap: 10px;
         }
         .title-left-block {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            min-width: 0;
         }
-        .section-title img {
-            width: 26px;
-            height: 26px;
-            object-fit: contain;
-        }
-        
-        .back-dash-btn {
-            background: #e2e8f0;
-            color: #334155;
-            border: 1px solid var(--excel-border);
-            padding: 4px 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-        .back-dash-btn:hover {
-            background: var(--brand-dark);
-            color: #fff;
-            border-color: var(--brand-dark);
-        }
-
-        .calculator-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 20px;
-        }
-
-        .excel-sheet-container {
-            border: 1px solid var(--excel-border);
-            background-color: #f8fafc;
-            overflow: hidden;
-        }
-        
-        .excel-row {
-            display: flex;
-            align-items: stretch;
-            border-bottom: 1px solid var(--excel-border);
-            background: #ffffff;
-            height: 38px;
-        }
-        .excel-row:last-child {
-            border-bottom: none;
-        }
-        
-        .excel-label {
-            flex: 0 0 45%;
-            padding: 0 12px;
+        .title-icon-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: var(--neu-out-sm);
             display: flex;
             align-items: center;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #334155;
-            background-color: #f1f5f9;
-            border-right: 1px solid var(--excel-border);
+            justify-content: center;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+        .title-icon-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .section-title h2 {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 1.08rem;
+            color: var(--text-main);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        
-        .excel-value-cell {
-            flex: 0 0 55%;
-            position: relative;
+        .back-dash-btn {
+            background: var(--surface);
+            box-shadow: var(--neu-out-sm);
+            color: var(--text-main);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 7px 13px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: box-shadow 0.14s ease, color 0.14s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .back-dash-btn:hover {
+            color: var(--accent);
+        }
+        .back-dash-btn:active {
+            box-shadow: var(--neu-in-sm);
+        }
+
+        .calculator-grid, .price-split-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        /* Compact Neomorphic Form Inputs */
+        .neu-form-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .group-heading {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.68rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 2px;
+            padding-left: 2px;
+        }
+        .field-card {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .field-label {
+            font-family: 'Gilroy-SemiBold', 'Gilroy', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding-left: 2px;
+        }
+        .neu-input-wrap {
             display: flex;
             align-items: center;
-            background: #fff;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--neu-in-sm);
+            padding: 0 12px;
+            height: 44px;
+            transition: box-shadow 0.14s ease;
         }
-        
-        .excel-prefix {
-            position: absolute;
-            left: 8px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #64748b;
-            pointer-events: none;
-            display: flex;
-            align-items: center;
-            height: 100%;
+        .neu-input-wrap:focus-within {
+            box-shadow: inset 2.5px 2.5px 5px var(--shadow-dark), inset -2.5px -2.5px 5px var(--shadow-light), 0 0 0 2px rgba(79, 70, 229, 0.22);
         }
-        
-        .excel-value-cell input[type="text"],
-        .excel-value-cell input[type="number"] {
+        .neu-prefix {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-right: 8px;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .neu-input-wrap input[type="text"],
+        .neu-input-wrap input[type="number"] {
             width: 100%;
             height: 100%;
             border: none;
             outline: none;
-            padding: 0 12px 0 24px;
-            font-size: 0.88rem;
-            font-weight: 600;
+            background: transparent;
+            font-size: 0.92rem;
+            font-weight: 700;
             color: var(--text-main);
             text-align: right;
-            background: transparent;
-            display: block;
-        }
-        
-        .excel-value-cell input:focus {
-            background-color: #fffbeb;
-            box-shadow: inset 0 0 0 1px var(--excel-focus);
-        }
-        
-        .excel-toggle-row {
-            display: flex;
-            align-items: center;
-            padding: 8px 12px;
-            background: #f8fafc;
-            border-bottom: 1px solid var(--excel-border);
-        }
-        .excel-toggle-row input[type="checkbox"] {
-            width: 15px;
-            height: 15px;
-            accent-color: var(--excel-focus);
-            cursor: pointer;
-            margin-right: 8px;
-        }
-        .excel-toggle-row label {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #1e293b;
-            cursor: pointer;
+            min-width: 0;
         }
 
+        /* Compact Toggle */
+        .neu-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 13px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            box-shadow: var(--neu-out-sm);
+            cursor: pointer;
+        }
+        .neu-toggle-row label {
+            font-family: 'Gilroy-SemiBold', 'Gilroy', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .neu-toggle-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Compact Results Panel */
         .results-panel {
-            background: #f8fafc;
-            padding: 15px;
-            border: 1px solid var(--excel-border);
-            border-top: 4px solid var(--brand-color);
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--neu-out-sm);
+            padding: 14px 16px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-        .results-panel.price-panel { border-top-color: #4f46e5; }
-        .results-panel.converter-panel { border-top-color: #2563eb; }
-        .results-panel.roi-panel { border-top-color: #dc2626; }
-        .results-panel.share-panel { border-top-color: #16a34a; }
-        
         .result-item {
-            border-bottom: 1px dashed var(--excel-border);
-            padding-bottom: 6px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(197, 205, 220, 0.5);
         }
         .result-item:last-child {
             border-bottom: none;
             padding-bottom: 0;
         }
         .result-label {
-            font-size: 0.78rem;
-            color: #475569;
-            font-weight: 700;
+            font-family: 'Gilroy-Medium', 'Gilroy', sans-serif;
+            font-size: 0.76rem;
+            color: var(--text-muted);
         }
         .result-value {
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.98rem;
             color: var(--text-main);
+            text-align: right;
+            white-space: nowrap;
         }
-        .result-value.highlight { color: #2563eb; }
-        .result-value.success { color: #16a34a; }
-        
+        .result-value.highlight {
+            color: var(--accent);
+            font-size: 1.08rem;
+        }
+        .result-value.success {
+            color: var(--success);
+        }
+        .result-value.danger {
+            color: var(--danger);
+            font-size: 1.25rem;
+        }
+
+        .allin-highlight-box {
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--neu-in);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .allin-label {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.68rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .allin-input-row {
+            display: flex;
+            align-items: center;
+        }
+        .allin-input-row span {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 1.08rem;
+            color: var(--accent);
+            margin-right: 6px;
+        }
+        .allin-input-row input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-align: right;
+            min-width: 0;
+        }
+
+        /* Breakdown Rows */
+        .breakdown-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding-bottom: 7px;
+            border-bottom: 1px solid rgba(197, 205, 220, 0.45);
+        }
+        .breakdown-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .breakdown-row span:last-child {
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        /* Amortization Table */
         .amortization-wrapper {
-            margin-top: 20px;
+            margin-top: 4px;
             grid-column: span 2;
-            background: #ffffff;
-            border: 1px solid var(--excel-border);
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--neu-out-sm);
             overflow: hidden;
         }
         .amortization-title {
-            background: #f1f5f9;
-            padding: 8px 12px;
+            padding: 11px 14px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
             font-size: 0.8rem;
-            font-weight: 700;
-            border-bottom: 1px solid var(--excel-border);
             color: var(--text-main);
+            border-bottom: 1px solid rgba(197, 205, 220, 0.55);
         }
         .table-responsive {
             overflow-x: auto;
-            max-height: 300px;
+            max-height: 280px;
+            -webkit-overflow-scrolling: touch;
         }
         table.amort-table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
+            min-width: 480px;
         }
         table.amort-table th {
-            background: #f8fafc;
-            padding: 8px 12px;
-            font-weight: 700;
-            color: var(--text-main);
+            background: var(--surface);
+            padding: 9px 12px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            color: var(--text-muted);
             position: sticky;
             top: 0;
             z-index: 10;
-            border-bottom: 1px solid var(--excel-border);
+            border-bottom: 1px solid rgba(197, 205, 220, 0.8);
+            white-space: nowrap;
         }
         table.amort-table td {
             padding: 8px 12px;
-            border-bottom: 1px solid #edf2f7;
-            color: #334155;
+            border-bottom: 1px solid rgba(197, 205, 220, 0.35);
+            color: var(--text-main);
+            white-space: nowrap;
         }
-        table.amort-table tr:hover {
-            background-color: #f1f5f9;
+        table.amort-table tr:last-child td {
+            border-bottom: none;
         }
 
-        .price-split-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        .breakdown-box {
-            background-color: #ffffff;
-            border: 1px solid var(--excel-border);
-            padding: 10px;
-        }
-        .breakdown-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            padding: 6px 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .breakdown-row:last-child { border-bottom: none; }
-        .breakdown-row span:last-child { font-weight: 700; color: var(--text-main);}
-
-        /* WHATSAPP UTILITY INTERFACE STRUCTURE */
+        /* WhatsApp Utility */
         .whatsapp-layout-box {
-            background: #ffffff;
-            border: 1px solid var(--excel-border);
-            padding: 20px;
+            grid-column: span 2;
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--neu-out-sm);
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            text-align: left;
+            gap: 13px;
         }
         .phone-input-group {
             display: flex;
-            border: 1px solid var(--excel-border);
-            height: 38px;
+            gap: 10px;
         }
         .cc-box {
-            width: 60px;
+            width: 72px;
+            height: 44px;
             border: none;
-            border-right: 1px solid var(--excel-border);
             outline: none;
-            background: #f1f5f9;
-            font-size: 0.88rem;
-            font-weight: 700;
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            border-radius: var(--radius-sm);
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.9rem;
             text-align: center;
-            color: #334155;
+            color: var(--text-main);
+            flex-shrink: 0;
         }
         .phone-num-box {
             flex: 1;
+            min-width: 0;
+            height: 44px;
             border: none;
             outline: none;
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            border-radius: var(--radius-sm);
             padding: 0 12px;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-family: 'Gilroy-SemiBold', 'Gilroy', sans-serif;
+            font-size: 0.92rem;
             color: var(--text-main);
-        }
-        .phone-input-group input:focus {
-            background-color: #fffbeb;
         }
         .msg-textarea {
             width: 100%;
-            height: 100px;
-            border: 1px solid var(--excel-border);
+            height: 110px;
+            border: none;
             outline: none;
-            padding: 10px;
+            background: var(--surface);
+            box-shadow: var(--neu-in-sm);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-family: 'Gilroy-Medium', 'Gilroy', sans-serif;
             font-size: 0.88rem;
-            font-weight: 600;
             color: var(--text-main);
             resize: none;
         }
+        .cc-box:focus,
+        .phone-num-box:focus,
         .msg-textarea:focus {
-            background-color: #fffbeb;
-            border-color: var(--excel-focus);
+            box-shadow: inset 2.5px 2.5px 5px var(--shadow-dark), inset -2.5px -2.5px 5px var(--shadow-light), 0 0 0 2px rgba(79, 70, 229, 0.22);
         }
         .send-wa-btn {
-            background: #16a34a;
+            background: var(--whatsapp);
             color: #ffffff;
             border: none;
-            padding: 12px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
+            border-radius: var(--radius-sm);
+            box-shadow: 4px 4px 10px rgba(22, 163, 74, 0.28), -3px -3px 8px var(--shadow-light);
+            padding: 12px 16px;
+            font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+            font-size: 0.86rem;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
-            letter-spacing: 0.02em;
-            transition: background 0.2s;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
+            transition: transform 0.12s ease, opacity 0.14s ease;
         }
-        .send-wa-btn:hover {
-            background: #15803d;
+        .send-wa-btn:active {
+            transform: scale(0.985);
+            opacity: 0.92;
+        }
+
+        .info-list {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.75;
         }
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
+        /* Tight Mobile Fit */
         @media (max-width: 768px) {
+            .container {
+                margin: 12px auto;
+                padding: 0 12px;
+            }
             .dashboard-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .tool-card {
+                padding: 18px 10px;
+                border-radius: 18px;
+                gap: 9px;
+            }
+            .tool-icon-wrap {
+                width: 48px;
+                height: 48px;
+                border-radius: 13px;
+                padding: 8px;
+            }
+            .tool-card h3 {
+                font-size: 0.82rem;
+            }
+            .tool-section {
+                padding: 14px;
+                border-radius: 18px;
+            }
+            .section-title {
+                margin-bottom: 13px;
+                padding-bottom: 10px;
+            }
+            .section-title h2 {
+                font-size: 0.98rem;
             }
             .calculator-grid, .price-split-grid {
                 grid-template-columns: 1fr;
-                gap: 15px;
+                gap: 14px;
             }
-            .amortization-wrapper { grid-column: span 1; }
-            .excel-label, .excel-value-cell { flex: 0 0 50%; }
+            .amortization-wrapper, .whatsapp-layout-box {
+                grid-column: span 1;
+            }
+            .neu-input-wrap {
+                height: 42px;
+            }
+            .result-value {
+                font-size: 0.94rem;
+            }
+            .result-value.highlight {
+                font-size: 1.04rem;
+            }
         }
     </style>
 </head>
@@ -527,101 +837,158 @@
 
     <div id="custom-splash-screen">
         <div class="splash-frame">
-            <img src="https://i.postimg.cc/65GFKXP1/Copy-of-RE-Calc-Splash-Screen.gif" alt="Initializing App Suite">
+            <img src="https://i.postimg.cc/VLpWJd6j/REAL-ESTATE-CALCULATOR-(4).gif" alt="Real Estate Calculator">
+        </div>
+    </div>
+
+    <!-- One-Time What's New Modal for v1.71 -->
+    <div id="whats-new-modal" role="dialog" aria-modal="true" aria-labelledby="whats-new-title">
+        <div class="whats-new-card">
+            <div class="wn-header">
+                <div class="wn-title-group">
+                    <span class="wn-kicker">What's New</span>
+                    <h2 class="wn-title" id="whats-new-title">Version 1.71 Update</h2>
+                </div>
+                <span class="wn-badge">v1.71</span>
+            </div>
+            <ul class="wn-list">
+                <li class="wn-item">
+                    <div class="wn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <span class="wn-text">New User Interface</span>
+                </li>
+                <li class="wn-item">
+                    <div class="wn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <span class="wn-text">Calculation Bug Fixed</span>
+                </li>
+                <li class="wn-item">
+                    <div class="wn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </div>
+                    <span class="wn-text">WhatsApp Redirector Fixed</span>
+                </li>
+                <li class="wn-item">
+                    <div class="wn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <span class="wn-text">App Loading Speed Enhanced</span>
+                </li>
+            </ul>
+            <button type="button" class="wn-btn" onclick="dismissWhatsNew()">Got It</button>
         </div>
     </div>
 
     <header>
-        <div class="branding" onclick="exitToDashboard()" style="cursor: pointer;">
+        <div class="branding" onclick="exitToDashboard()">
             <div class="logo-container">
                 <img src="https://cdn3d.iconscout.com/3d/premium/thumb/house-with-financial-calculator-3d-icon-png-download-14089504.png" alt="Logo">
             </div>
             <h1 class="app-name-title">Real Estate Calculator</h1>
-            <div class="version-tag">v1.70.3</div>
         </div>
+        <div class="version-tag">v1.71</div>
     </header>
 
     <div class="container">
 
+        <!-- Dashboard -->
         <div id="main-app-dashboard" class="dashboard-wrapper">
             <h2 class="dashboard-heading">Property Calculation Suite</h2>
             <div class="dashboard-grid">
-                <div class="tool-card" onclick="launchTool('home-loan-suite')">
-                    <img src="https://i.postimg.cc/s2VKmmT0/image.png" alt="Home Loan">
+                <button type="button" class="tool-card" onclick="launchTool('home-loan-suite')">
+                    <div class="tool-icon-wrap">
+                        <img src="https://i.postimg.cc/x8GL9Jcv/image.png" alt="Home Loan">
+                    </div>
                     <h3>Home Loan</h3>
-                </div>
-                <div class="tool-card" onclick="launchTool('price-sheet')">
-                    <img src="https://i.postimg.cc/Y9vPN89H/image.png" alt="Cost Sheet">
+                </button>
+                <button type="button" class="tool-card" onclick="launchTool('price-sheet')">
+                    <div class="tool-icon-wrap">
+                        <img src="https://i.postimg.cc/02Byb5Dc/image.png" alt="Cost Sheet">
+                    </div>
                     <h3>Cost Sheet</h3>
-                </div>
-                <div class="tool-card" onclick="launchTool('area-converter-sec')">
-                    <img src="https://i.postimg.cc/XNFHVrBg/image.png" alt="Area Convertor">
+                </button>
+                <button type="button" class="tool-card" onclick="launchTool('area-converter-sec')">
+                    <div class="tool-icon-wrap">
+                        <img src="https://i.postimg.cc/Mpqdfxw1/image.png" alt="Area Convertor">
+                    </div>
                     <h3>Area Convertor</h3>
-                </div>
-                <div class="tool-card" onclick="launchTool('roi-investment-sec')">
-                    <img src="https://i.postimg.cc/rwvRFwr3/image.png" alt="ROI">
+                </button>
+                <button type="button" class="tool-card" onclick="launchTool('roi-investment-sec')">
+                    <div class="tool-icon-wrap">
+                        <img src="https://i.postimg.cc/fLmwnF2y/image.png" alt="ROI">
+                    </div>
                     <h3>Return on Investment</h3>
-                </div>
-                <div class="tool-card" onclick="launchTool('share-details-sec')">
-                    <img src="https://i.postimg.cc/SKhQv29w/image.png" alt="Share Details">
+                </button>
+                <button type="button" class="tool-card" onclick="launchTool('share-details-sec')">
+                    <div class="tool-icon-wrap">
+                        <img src="https://i.postimg.cc/6p9Yyx38/image.png" alt="Share Details">
+                    </div>
                     <h3>Share Details</h3>
-                </div>
+                </button>
             </div>
         </div>
 
+        <!-- Home Loan Suite -->
         <section id="home-loan-suite" class="tool-section">
             <div class="section-title">
                 <div class="title-left-block">
-                    <img src="https://i.postimg.cc/s2VKmmT0/image.png" alt="">
-                    <h2>Home Loan</h2>
+                    <div class="title-icon-badge">
+                        <img src="https://i.postimg.cc/x8GL9Jcv/image.png" alt="Home Loan">
+                    </div>
+                    <h2>Home Loan Engine</h2>
                 </div>
-                <button class="back-dash-btn" onclick="exitToDashboard()">← Back</button>
+                <button type="button" class="back-dash-btn" onclick="exitToDashboard()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Back
+                </button>
             </div>
             <div class="calculator-grid">
-                <div class="excel-sheet-container">
-                    <div class="excel-row" style="background:#f8fafc;"><strong style="font-size:0.75rem; padding:10px; color:var(--brand-dark);">1. LOAN ELIGIBILITY</strong></div>
-                    <div class="excel-row">
-                        <div class="excel-label">Gross Monthly Income</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">₹</span>
+                <div class="neu-form-panel">
+                    <div class="group-heading">1. Loan Eligibility Parameters</div>
+                    <div class="field-card">
+                        <label class="field-label" for="hl-salary">Gross Monthly Income</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
                             <input type="text" id="hl-salary" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, calculateHomeLoanSuite)">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Age of Applicant</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Yo</span>
+                    <div class="field-card">
+                        <label class="field-label" for="hl-age">Age of Applicant</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">YRS</span>
                             <input type="number" id="hl-age" inputmode="decimal" placeholder="0" oninput="handleAgeInput()">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Existing Monthly EMIs</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">₹</span>
+                    <div class="field-card">
+                        <label class="field-label" for="hl-obligations">Existing Monthly EMIs</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
                             <input type="text" id="hl-obligations" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, calculateHomeLoanSuite)">
                         </div>
                     </div>
-                    
-                    <div class="excel-row" style="background:#f8fafc;"><strong style="font-size:0.75rem; padding:10px; color:var(--brand-dark);">2. LOAN CALCULATOR</strong></div>
-                    <div class="excel-row">
-                        <div class="excel-label">Loan Interest Rate (p.a.)</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">%</span>
+
+                    <div class="group-heading" style="margin-top:4px;">2. Adjustable Loan Matrix</div>
+                    <div class="field-card">
+                        <label class="field-label" for="hl-interest">Loan Interest Rate (p.a.)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">%</span>
                             <input type="number" step="any" id="hl-interest" value="8.5" inputmode="decimal" oninput="calculateHomeLoanSuite()">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Loan Tenure (Years)</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Yr</span>
+                    <div class="field-card">
+                        <label class="field-label" for="hl-tenure">Loan Tenure (Years)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">YRS</span>
                             <input type="number" step="any" id="hl-tenure" inputmode="decimal" placeholder="0" oninput="calculateHomeLoanSuite()">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Final Loan Requested</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">₹</span>
-                            <input type="text" id="hl-requested-amount" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, calculateHomeLoanSuite)">
+                    <div class="field-card">
+                        <label class="field-label" for="hl-requested-amount">Final Loan Requested</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
+                            <input type="text" id="hl-requested-amount" inputmode="decimal" placeholder="Auto uses max eligible estimate" oninput="handleCurrencyInput(this, calculateHomeLoanSuite)">
                         </div>
                     </div>
                 </div>
@@ -633,10 +1000,10 @@
                     </div>
                     <div class="result-item">
                         <div class="result-label">Max Eligible Loan Estimate</div>
-                        <div class="result-value success" id="render-hl-max-loan" style="cursor:pointer; text-decoration:;" onclick="copyMaxLoanToRequested()">₹ 0</div>
+                        <div class="result-value success" id="render-hl-max-loan" style="cursor:pointer; text-decoration:underline;" onclick="copyMaxLoanToRequested()">₹ 0</div>
                     </div>
-                    <div class="result-item" style="border-top:1px solid var(--excel-border); margin-top:5px; padding-top:5px;">
-                        <div class="result-label"><strong>Calculated Monthly EMI</strong></div>
+                    <div class="result-item">
+                        <div class="result-label">Calculated Monthly EMI</div>
                         <div class="result-value highlight" id="render-hl-calculated-emi">₹ 0</div>
                     </div>
                     <div class="result-item">
@@ -644,13 +1011,13 @@
                         <div class="result-value" id="render-hl-total-interest">₹ 0</div>
                     </div>
                     <div class="result-item">
-                        <div class="result-label">Principle + Interest</div>
+                        <div class="result-label">Total Outflow (P + I)</div>
                         <div class="result-value" id="render-hl-total-outflow">₹ 0</div>
                     </div>
                 </div>
 
                 <div class="amortization-wrapper">
-                    <div class="amortization-title">Loan Amortization Schedule Table</div>
+                    <div class="amortization-title">Dynamic Loan Amortization Schedule</div>
                     <div class="table-responsive">
                         <table class="amort-table">
                             <thead>
@@ -664,7 +1031,7 @@
                             </thead>
                             <tbody id="hl-amortization-table-body">
                                 <tr>
-                                    <td colspan="5" style="text-align: center; color: #64748b; padding: 15px;">Provide tracking values to output metrics...</td>
+                                    <td colspan="5" style="text-align: center; color: #64748b; padding: 16px;">Provide tracking values to output metrics...</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -673,86 +1040,88 @@
             </div>
         </section>
 
+        <!-- Cost Sheet Suite -->
         <section id="price-sheet" class="tool-section">
             <div class="section-title">
                 <div class="title-left-block">
-                    <img src="https://i.postimg.cc/Y9vPN89H/image.png" alt="">
+                    <div class="title-icon-badge">
+                        <img src="https://i.postimg.cc/02Byb5Dc/image.png" alt="Cost Sheet">
+                    </div>
                     <h2>Cost Sheet Suite</h2>
                 </div>
-                <button class="back-dash-btn" onclick="exitToDashboard()">← Back</button>
+                <button type="button" class="back-dash-btn" onclick="exitToDashboard()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Back
+                </button>
             </div>
             
             <div class="price-split-grid">
-                <div>
-                    <div class="excel-sheet-container">
-                        <div class="excel-row">
-                            <div class="excel-label">Carpet Area (Sq.Ft.)</div>
-                            <div class="excel-value-cell">
-                                <span class="excel-prefix">Sq</span>
-                                <input type="number" step="any" id="ps-carpet" inputmode="decimal" placeholder="0" oninput="runPriceEngine('carpet-change')">
-                            </div>
+                <div class="neu-form-panel">
+                    <div class="field-card">
+                        <label class="field-label" for="ps-carpet">Carpet Area (Sq.Ft.)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">SQFT</span>
+                            <input type="number" step="any" id="ps-carpet" inputmode="decimal" placeholder="0" oninput="runPriceEngine('carpet-change')">
                         </div>
-                        <div class="excel-row">
-                            <div class="excel-label">Per Sq. Ft. Price (PSF)</div>
-                            <div class="excel-value-cell">
-                                <span class="excel-prefix">₹</span>
-                                <input type="text" id="ps-rate" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runPriceEngine('rate-change'); })">
-                            </div>
+                    </div>
+                    <div class="field-card">
+                        <label class="field-label" for="ps-rate">Per Sq. Ft. Price (PSF)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
+                            <input type="text" id="ps-rate" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runPriceEngine('rate-change'); })">
                         </div>
-                        <div class="excel-row">
-                            <div class="excel-label">Agreement Value</div>
-                            <div class="excel-value-cell">
-                                <span class="excel-prefix">₹</span>
-                                <input type="text" id="ps-agreement" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runPriceEngine('agreement-change'); })">
-                            </div>
+                    </div>
+                    <div class="field-card">
+                        <label class="field-label" for="ps-agreement">Agreement Value</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
+                            <input type="text" id="ps-agreement" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runPriceEngine('agreement-change'); })">
                         </div>
-                        <div class="excel-row">
-                            <div class="excel-label">Car Parking Allowance</div>
-                            <div class="excel-value-cell">
-                                <span class="excel-prefix">₹</span>
-                                <input type="text" id="ps-parking" inputmode="decimal" value="10,00,000" oninput="handleCurrencyInput(this, function(){ runPriceEngine('parking-change'); })">
-                            </div>
+                    </div>
+                    <div class="field-card">
+                        <label class="field-label" for="ps-parking">Car Parking Allowance</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
+                            <input type="text" id="ps-parking" inputmode="decimal" value="10,00,000" oninput="handleCurrencyInput(this, function(){ runPriceEngine('parking-change'); })">
                         </div>
-                        <div class="excel-toggle-row">
-                            <input type="checkbox" id="ps-parking-tax-toggle" onchange="runPriceEngine('toggle-change')">
-                            <label for="ps-parking-tax-toggle">Add Car Parking in Agreement Value</label>
-                        </div>
-                        <div class="excel-row">
-                            <div class="excel-label">Other Amount</div>
-                            <div class="excel-value-cell">
-                                <span class="excel-prefix">₹</span>
-                                <input type="text" id="ps-other-amt" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runPriceEngine('other-change'); })">
-                            </div>
+                    </div>
+                    <div class="neu-toggle-row" onclick="document.getElementById('ps-parking-tax-toggle').click();">
+                        <label for="ps-parking-tax-toggle" onclick="event.stopPropagation();">Add Car Parking in Agreement Value</label>
+                        <input type="checkbox" id="ps-parking-tax-toggle" onclick="event.stopPropagation();" onchange="runPriceEngine('toggle-change')">
+                    </div>
+                    <div class="field-card">
+                        <label class="field-label" for="ps-other-amt">Other Amount (Direct Minus)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
+                            <input type="text" id="ps-other-amt" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runPriceEngine('other-change'); })">
                         </div>
                     </div>
                 </div>
                 
-                <div class="results-panel price-panel">
-                    <div class="excel-sheet-container" style="border-color: var(--excel-focus);">
-                        <div class="excel-row" style="background: var(--brand-light);">
-                            <div class="excel-label" style="background: #e0e7ff; color: var(--excel-focus); font-weight:700;">ALL-INCLUSIVE PRICE</div>
-                            <div class="excel-value-cell">
-                                <span class="excel-prefix" style="color: var(--excel-focus)">₹</span>
-                                <input type="text" id="ps-allin" inputmode="decimal" placeholder="Target Price" style="font-weight:700; color:var(--excel-focus);" oninput="handleCurrencyInput(this, function(){ runPriceEngine('backward'); })">
-                            </div>
+                <div class="results-panel">
+                    <div class="allin-highlight-box">
+                        <div class="allin-label">All-Inclusive Price</div>
+                        <div class="allin-input-row">
+                            <span>₹</span>
+                            <input type="text" id="ps-allin" inputmode="decimal" placeholder="Target Price" oninput="handleCurrencyInput(this, function(){ runPriceEngine('backward'); })">
                         </div>
                     </div>
 
                     <div class="breakdown-box">
                         <div class="breakdown-row">
-                            <span>Stamp Duty (6%):</span>
+                            <span>Stamp Duty (6%)</span>
                             <span id="lbl-stamp">₹ 0</span>
                         </div>
                         <div class="breakdown-row">
-                            <span>GST (5%):</span>
+                            <span>GST (5%)</span>
                             <span id="lbl-gst">₹ 0</span>
                         </div>
                         <div class="breakdown-row">
-                            <span>Registration Charges:</span>
+                            <span>Registration Charges</span>
                             <span>₹ 50,000</span>
                         </div>
                         <div class="breakdown-row">
-                            <span>Development Charges:</span>
+                            <span>Development Charges</span>
                             <span id="lbl-other">₹ 0</span>
                         </div>
                     </div>
@@ -760,109 +1129,121 @@
             </div>
         </section>
 
+        <!-- Area Convertor -->
         <section id="area-converter-sec" class="tool-section">
             <div class="section-title">
                 <div class="title-left-block">
-                    <img src="https://i.postimg.cc/XNFHVrBg/image.png" alt="">
+                    <div class="title-icon-badge">
+                        <img src="https://i.postimg.cc/Mpqdfxw1/image.png" alt="Area Convertor">
+                    </div>
                     <h2>Area Convertor</h2>
                 </div>
-                <button class="back-dash-btn" onclick="exitToDashboard()">← Back</button>
+                <button type="button" class="back-dash-btn" onclick="exitToDashboard()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Back
+                </button>
             </div>
             <div class="calculator-grid">
-                <div class="excel-sheet-container">
-                    <div class="excel-row">
-                        <div class="excel-label">Square Feet (Sq.Ft.)</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Ft²</span>
+                <div class="neu-form-panel">
+                    <div class="field-card">
+                        <label class="field-label" for="conv-sqft">Square Feet (Sq.Ft.)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">FT²</span>
                             <input type="number" step="any" id="conv-sqft" inputmode="decimal" placeholder="0" oninput="convertAreaUnits('sqft')">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Square Meters (Sq.M.)</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">M²</span>
+                    <div class="field-card">
+                        <label class="field-label" for="conv-sqm">Square Meters (Sq.M.)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">M²</span>
                             <input type="number" step="any" id="conv-sqm" inputmode="decimal" placeholder="0" oninput="convertAreaUnits('sqm')">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Acres</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Ac</span>
+                    <div class="field-card">
+                        <label class="field-label" for="conv-acres">Acres</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">AC</span>
                             <input type="number" step="any" id="conv-acres" inputmode="decimal" placeholder="0" oninput="convertAreaUnits('acres')">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Guntas (Guntha)</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Gt</span>
+                    <div class="field-card">
+                        <label class="field-label" for="conv-guntas">Guntas (Guntha)</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">GT</span>
                             <input type="number" step="any" id="conv-guntas" inputmode="decimal" placeholder="0" oninput="convertAreaUnits('guntas')">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Bighas</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Bh</span>
+                    <div class="field-card">
+                        <label class="field-label" for="conv-bigha">Bighas</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">BH</span>
                             <input type="number" step="any" id="conv-bigha" inputmode="decimal" placeholder="0" oninput="convertAreaUnits('bigha')">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Hectares</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">Ha</span>
+                    <div class="field-card">
+                        <label class="field-label" for="conv-hectares">Hectares</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">HA</span>
                             <input type="number" step="any" id="conv-hectares" inputmode="decimal" placeholder="0" oninput="convertAreaUnits('hectares')">
                         </div>
                     </div>
                 </div>
                 
-                <div class="results-panel converter-panel">
-                    <div class="result-item" style="flex-direction: column; align-items: flex-start;">
-                        <div class="result-label" style="margin-bottom: 5px;">Conversion Matrix Constants</div>
-                        <div style="font-size: 0.76rem; color: #334155; line-height: 1.6;">
-                            • 1 Sq. M. = 10.7639 Sq. Ft.<br>
-                            • 1 Guntha = 1,089 Sq. Ft.<br>
-                            • 1 Acre = 43,560 Sq. Ft.<br>
-                            • 1 Bigha = 27,000 Sq. Ft.<br>
-                            • 1 Hectare = 1,07,639 Sq. Ft.
+                <div class="results-panel">
+                    <div class="result-item" style="flex-direction: column; align-items: flex-start; border:none;">
+                        <div class="group-heading" style="margin:0 0 6px 0; padding:0;">Conversion Matrix Constants</div>
+                        <div class="info-list">
+                            1 Sq. M. = 10.7639 Sq. Ft.<br>
+                            1 Guntha = 1,089 Sq. Ft.<br>
+                            1 Acre = 43,560 Sq. Ft.<br>
+                            1 Bigha = 27,000 Sq. Ft.<br>
+                            1 Hectare = 1,07,639 Sq. Ft.
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Return on Investment -->
         <section id="roi-investment-sec" class="tool-section">
             <div class="section-title">
                 <div class="title-left-block">
-                    <img src="https://i.postimg.cc/rwvRFwr3/image.png" alt="">
+                    <div class="title-icon-badge">
+                        <img src="https://i.postimg.cc/fLmwnF2y/image.png" alt="ROI">
+                    </div>
                     <h2>Return on Investment</h2>
                 </div>
-                <button class="back-dash-btn" onclick="exitToDashboard()">← Back</button>
+                <button type="button" class="back-dash-btn" onclick="exitToDashboard()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Back
+                </button>
             </div>
             <div class="calculator-grid">
-                <div class="excel-sheet-container">
-                    <div class="excel-row">
-                        <div class="excel-label">Property Value</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">₹</span>
+                <div class="neu-form-panel">
+                    <div class="field-card">
+                        <label class="field-label" for="roi-prop-value">Property Value</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
                             <input type="text" id="roi-prop-value" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, calculateROIEngine)">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Monthly Rental Income</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">₹</span>
+                    <div class="field-card">
+                        <label class="field-label" for="roi-monthly-rent">Monthly Rental Income</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
                             <input type="text" id="roi-monthly-rent" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runRentalBilateralEngine('monthly'); })">
                         </div>
                     </div>
-                    <div class="excel-row">
-                        <div class="excel-label">Annual Rental Income</div>
-                        <div class="excel-value-cell">
-                            <span class="excel-prefix">₹</span>
+                    <div class="field-card">
+                        <label class="field-label" for="roi-annual-rent">Annual Rental Income</label>
+                        <div class="neu-input-wrap">
+                            <span class="neu-prefix">INR</span>
                             <input type="text" id="roi-annual-rent" inputmode="decimal" placeholder="0" oninput="handleCurrencyInput(this, function(){ runRentalBilateralEngine('annual'); })">
                         </div>
                     </div>
                 </div>
-                <div class="results-panel roi-panel">
-                    <div class="result-item">
+                <div class="results-panel">
+                    <div class="result-item" style="border:none;">
                         <div class="result-label">Gross Capital Return Yield Rate</div>
                         <div class="result-value danger" id="render-roi-percentage">0.00 %</div>
                     </div>
@@ -870,33 +1251,39 @@
             </div>
         </section>
 
+        <!-- Share Details -->
         <section id="share-details-sec" class="tool-section">
             <div class="section-title">
                 <div class="title-left-block">
-                    <img src="https://i.postimg.cc/SKhQv29w/image.png" alt="">
+                    <div class="title-icon-badge">
+                        <img src="https://i.postimg.cc/6p9Yyx38/image.png" alt="Share Details">
+                    </div>
                     <h2>Share Details</h2>
                 </div>
-                <button class="back-dash-btn" onclick="exitToDashboard()">← Back</button>
+                <button type="button" class="back-dash-btn" onclick="exitToDashboard()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Back
+                </button>
             </div>
             <div class="calculator-grid">
-                <div class="whatsapp-layout-box" style="grid-column: span 2;">
-                    <h4 style="font-weight: 700; color: var(--text-main); font-size: 0.95rem; margin-bottom: 5px;">Send WhatsApp</h4>
+                <div class="whatsapp-layout-box">
+                    <div class="group-heading" style="margin:0; padding:0;">Direct WhatsApp Dispatch Portal</div>
                     
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <label style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Client Number</label>
+                    <div class="field-card">
+                        <label class="field-label" for="wa-phone-number">Client Destination Number</label>
                         <div class="phone-input-group">
                             <input type="text" id="wa-country-code" class="cc-box" value="+91" placeholder="+91">
-                            <input type="number" id="wa-phone-number" class="phone-num-box" inputmode="numeric" placeholder="Enter WhatsApp number">
+                            <input type="number" id="wa-phone-number" class="phone-num-box" inputmode="numeric" placeholder="Enter 10-digit mobile number">
                         </div>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <label style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Message</label>
-                        <textarea id="wa-message" class="msg-textarea" placeholder="Type your message here..."></textarea>
+                    <div class="field-card">
+                        <label class="field-label" for="wa-message">Message</label>
+                        <textarea id="wa-message" class="msg-textarea" placeholder="Type or paste the details to send..."></textarea>
                     </div>
 
-                    <button class="send-wa-btn" onclick="dispatchWhatsAppMessage()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle;">
+                    <button type="button" class="send-wa-btn" onclick="dispatchWhatsAppMessage()">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.992-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-2.64-1.03-5.122-2.906-6.998-1.875-1.875-4.355-2.907-6.993-2.908-5.449 0-9.892 4.435-9.894 9.886-.001 2.18.579 4.3 1.67 6.18l-.996 3.635 3.738-.981zm11.391-7.064c.293.146.478.22.529.308.05.089.05.515-.156 1.096-.206.581-1.206 1.138-1.67 1.189-.463.05-.907.085-2.917-.714-2.423-.962-3.926-3.41-4.047-3.574-.122-.165-1.005-1.334-1.005-2.546 0-1.212.633-1.808.857-2.049.225-.241.489-.302.652-.302.163 0 .326.002.469.009.148.007.348-.056.545.421.2.489.682 1.662.743 1.784.061.122.102.265.02.428-.082.165-.122.265-.245.408-.122.143-.254.319-.364.428-.122.122-.25.254-.108.498.143.243.637 1.048 1.368 1.699.942.838 1.739 1.096 1.983 1.218.243.122.387.102.529-.061.143-.163.612-.714.775-.957.163-.243.326-.204.549-.122z"/>
                         </svg>
                         Send Via WhatsApp
@@ -912,15 +1299,49 @@
         let STABLE_PSF_VALUE = 0; 
         let RAW_MAX_LOAN_ESTIMATE = 0;
         let USER_OVERRODE_REQUESTED = false;
+        const WHATS_NEW_KEY = 're_calc_whats_new_seen_v1_71';
 
+        function maybeShowWhatsNewOnce() {
+            try {
+                if (!localStorage.getItem(WHATS_NEW_KEY)) {
+                    const modal = document.getElementById('whats-new-modal');
+                    if (modal) {
+                        modal.classList.add('visible');
+                    }
+                    // Immediately persist so even force-closing the app won't show it again
+                    localStorage.setItem(WHATS_NEW_KEY, '1');
+                }
+            } catch (e) {
+                // Storage unavailable
+            }
+        }
+
+        function dismissWhatsNew() {
+            const modal = document.getElementById('whats-new-modal');
+            if (modal) {
+                modal.classList.remove('visible');
+            }
+            try {
+                localStorage.setItem(WHATS_NEW_KEY, '1');
+            } catch (e) {
+                // Storage unavailable
+            }
+        }
+
+        // Random splash screen duration strictly between 1.0s (1000ms) and 1.25s (1250ms)
         window.addEventListener('DOMContentLoaded', () => {
-            const randomDelay = Math.floor(Math.random() * (2000 - 1500 + 1)) + 1500;
+            const randomDelay = Math.floor(Math.random() * (1250 - 1000 + 1)) + 1000;
             setTimeout(() => {
                 const splash = document.getElementById('custom-splash-screen');
                 if (splash) {
                     splash.style.opacity = '0';
                     splash.style.visibility = 'hidden';
-                    setTimeout(() => { splash.remove(); }, 300);
+                    setTimeout(() => {
+                        splash.remove();
+                        maybeShowWhatsNewOnce();
+                    }, 250);
+                } else {
+                    maybeShowWhatsNewOnce();
                 }
             }, randomDelay);
         });
@@ -961,14 +1382,13 @@
             let points = pureNum.split('.');
             if (points.length > 2) pureNum = points[0] + '.' + points.slice(1).join('');
             
-            // TRACK IF USER TWEAKS THE REQUESTED LOAN FIELD MANUALLY
             if (inputElement.id === 'hl-requested-amount') {
                 USER_OVERRODE_REQUESTED = true;
             }
 
             if (pureNum === "") {
                 inputElement.value = "";
-                if(callback) callback();
+                if (callback) callback();
                 return;
             }
             
@@ -992,14 +1412,13 @@
             selectionStart = selectionStart + (newLength - oldLength);
             inputElement.setSelectionRange(selectionStart, selectionStart);
 
-            if(callback) callback();
+            if (callback) callback();
         }
 
         function handleAgeInput() {
             let age = parseInt(document.getElementById('hl-age').value) || 0;
             let tenureField = document.getElementById('hl-tenure');
-            
-            if(age > 0) {
+            if (age > 0) {
                 let defaultCalculatedTenure = Math.min(30, Math.max(0, 60 - age));
                 tenureField.value = defaultCalculatedTenure > 0 ? defaultCalculatedTenure : 10;
             }
@@ -1007,15 +1426,14 @@
         }
 
         function copyMaxLoanToRequested() {
-            if(RAW_MAX_LOAN_ESTIMATE > 0) {
+            if (RAW_MAX_LOAN_ESTIMATE > 0) {
                 let reqInput = document.getElementById('hl-requested-amount');
                 reqInput.value = formatIndianCurrency(RAW_MAX_LOAN_ESTIMATE);
-                USER_OVERRODE_REQUESTED = false; 
+                USER_OVERRODE_REQUESTED = false;
                 calculateHomeLoanSuite();
             }
         }
 
-        // HOME LOAN CORE ENGINE
         function calculateHomeLoanSuite() {
             let salary = getPureNumber(document.getElementById('hl-salary').value);
             let obligations = getPureNumber(document.getElementById('hl-obligations').value);
@@ -1030,28 +1448,28 @@
             let totalOutflowDisplay = document.getElementById('render-hl-total-outflow');
             let tableBody = document.getElementById('hl-amortization-table-body');
 
-            if(salary === 0) {
+            if (salary === 0) {
                 affEmiDisplay.innerText = "₹ 0";
                 maxLoanDisplay.innerText = "₹ 0";
                 RAW_MAX_LOAN_ESTIMATE = 0;
-                if(!USER_OVERRODE_REQUESTED) reqInput.value = "";
+                if (!USER_OVERRODE_REQUESTED) reqInput.value = "";
             } else {
                 let foir = salary >= 100000 ? 0.60 : (salary >= 50000 ? 0.50 : 0.40);
                 let affordableEmi = Math.max(0, (salary * foir) - obligations);
                 affEmiDisplay.innerText = "₹ " + formatIndianCurrency(affordableEmi);
 
                 if (affordableEmi > 0 && interestRate > 0 && tenureYears > 0) {
-                    RAW_MAX_LOAN_ESTIMATE = Math.round(affordableEmi * (Math.pow(1 + (interestRate / 100) / 12, tenureYears * 12) - 1) / (((interestRate / 100) / 12) * Math.pow(1 + (interestRate / 100) / 12, tenureYears * 12)));
+                    let r = (interestRate / 100) / 12;
+                    let n = tenureYears * 12;
+                    RAW_MAX_LOAN_ESTIMATE = Math.round(affordableEmi * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n)));
                     maxLoanDisplay.innerText = "₹ " + formatIndianCurrency(RAW_MAX_LOAN_ESTIMATE);
-                    
-                    // V1.70.3 FEATURE: AUTO-DEFAULT RENDER IF USER HAS NOT TYPED CUSTOM VALUES
-                    if(!USER_OVERRODE_REQUESTED) {
+                    if (!USER_OVERRODE_REQUESTED) {
                         reqInput.value = formatIndianCurrency(RAW_MAX_LOAN_ESTIMATE);
                     }
                 } else {
                     maxLoanDisplay.innerText = "₹ 0";
                     RAW_MAX_LOAN_ESTIMATE = 0;
-                    if(!USER_OVERRODE_REQUESTED) reqInput.value = "";
+                    if (!USER_OVERRODE_REQUESTED) reqInput.value = "";
                 }
             }
 
@@ -1061,7 +1479,7 @@
                 calculatedEmiDisplay.innerText = "₹ 0";
                 totalInterestDisplay.innerText = "₹ 0";
                 totalOutflowDisplay.innerText = "₹ 0";
-                tableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #64748b; padding: 15px;">Provide tracking values to output metrics...</td></tr>`;
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b; padding: 16px;">Provide tracking values to output metrics...</td></tr>';
                 return;
             }
 
@@ -1096,16 +1514,15 @@
                     cumulativeYearlyInterestPaid += calculatedInterestComponent;
                     cumulativeYearlyPrincipalPaid += calculatedPrincipalComponent;
                     currentOpeningBalance -= calculatedPrincipalComponent;
-                    if(currentOpeningBalance <= 0) { currentOpeningBalance = 0; break; }
+                    if (currentOpeningBalance <= 0) { currentOpeningBalance = 0; break; }
                 }
 
-                tableHTMLBuffer += `<tr><td><strong>Year ${currentYear}</strong></td><td>₹ ${formatIndianCurrency(openingBalForYear)}</td><td>₹ ${formatIndianCurrency(cumulativeYearlyInterestPaid)}</td><td>₹ ${formatIndianCurrency(cumulativeYearlyPrincipalPaid)}</td><td><strong>₹ ${formatIndianCurrency(currentOpeningBalance)}</strong></td></tr>`;
-                if(currentOpeningBalance <= 0) break;
+                tableHTMLBuffer += '<tr><td><strong>Year ' + currentYear + '</strong></td><td>₹ ' + formatIndianCurrency(openingBalForYear) + '</td><td>₹ ' + formatIndianCurrency(cumulativeYearlyInterestPaid) + '</td><td>₹ ' + formatIndianCurrency(cumulativeYearlyPrincipalPaid) + '</td><td><strong>₹ ' + formatIndianCurrency(currentOpeningBalance) + '</strong></td></tr>';
+                if (currentOpeningBalance <= 0) break;
             }
             tableBody.innerHTML = tableHTMLBuffer;
         }
 
-        // COST SHEET CALCULATOR ENGINE
         function runPriceEngine(direction) {
             let carpet = parseFloat(document.getElementById('ps-carpet').value) || 0;
             let parking = getPureNumber(document.getElementById('ps-parking').value);
@@ -1129,9 +1546,8 @@
                 if (derivedAgreement < 0) derivedAgreement = 0;
                 document.getElementById('ps-agreement').value = derivedAgreement > 0 ? formatIndianCurrency(derivedAgreement) : "";
                 executeCalculations(derivedAgreement, otherCharges, registration, parking, isParkingInAgreement);
-            } 
-            else if (direction === 'carpet-change') {
-                if(STABLE_PSF_VALUE > 0) {
+            } else if (direction === 'carpet-change') {
+                if (STABLE_PSF_VALUE > 0) {
                     ORIGINAL_FLAT_COST = Math.round(carpet * STABLE_PSF_VALUE);
                     let derivedAgreement = ORIGINAL_FLAT_COST - otherAmount + (isParkingInAgreement ? parking : 0);
                     if (derivedAgreement < 0) derivedAgreement = 0;
@@ -1139,23 +1555,20 @@
                     document.getElementById('ps-rate').value = formatIndianCurrency(STABLE_PSF_VALUE);
                     executeCalculations(derivedAgreement, otherCharges, registration, parking, isParkingInAgreement);
                 }
-            }
-            else if (direction === 'agreement-change') {
+            } else if (direction === 'agreement-change') {
                 let displayAgreementValue = getPureNumber(document.getElementById('ps-agreement').value);
                 ORIGINAL_FLAT_COST = displayAgreementValue + otherAmount - (isParkingInAgreement ? parking : 0);
                 STABLE_PSF_VALUE = carpet > 0 ? Math.round(displayAgreementValue / carpet) : 0;
                 document.getElementById('ps-rate').value = STABLE_PSF_VALUE > 0 ? formatIndianCurrency(STABLE_PSF_VALUE) : "";
                 executeCalculations(displayAgreementValue, otherCharges, registration, parking, isParkingInAgreement);
-            } 
-            else if (direction === 'toggle-change' || direction === 'parking-change' || direction === 'other-change') {
+            } else if (direction === 'toggle-change' || direction === 'parking-change' || direction === 'other-change') {
                 let derivedAgreement = ORIGINAL_FLAT_COST - otherAmount + (isParkingInAgreement ? parking : 0);
                 if (derivedAgreement < 0) derivedAgreement = 0;
                 document.getElementById('ps-agreement').value = derivedAgreement > 0 ? formatIndianCurrency(derivedAgreement) : "";
                 STABLE_PSF_VALUE = carpet > 0 ? Math.round(derivedAgreement / carpet) : 0;
                 document.getElementById('ps-rate').value = STABLE_PSF_VALUE > 0 ? formatIndianCurrency(STABLE_PSF_VALUE) : "";
                 executeCalculations(derivedAgreement, otherCharges, registration, parking, isParkingInAgreement);
-            }
-            else if (direction === 'backward') {
+            } else if (direction === 'backward') {
                 let targetAllIn = getPureNumber(document.getElementById('ps-allin').value);
                 if (targetAllIn === 0) {
                     document.getElementById('ps-agreement').value = "";
@@ -1191,7 +1604,6 @@
             document.getElementById('ps-allin').value = totalAllIn > 0 ? formatIndianCurrency(totalAllIn) : "";
         }
 
-        // AREA CONVERTER MATRIX ENGINE
         function convertAreaUnits(originUnit) {
             const fields = {
                 sqft: document.getElementById('conv-sqft'),
@@ -1223,7 +1635,6 @@
             if (originUnit !== 'hectares') fields.hectares.value = (baseSqft / 107639.1).toFixed(4);
         }
 
-        // RETURN ON INVESTMENT MODULE ENGINE
         function runRentalBilateralEngine(triggerSource) {
             let monthlyRentField = document.getElementById('roi-monthly-rent');
             let annualRentField = document.getElementById('roi-annual-rent');
@@ -1248,22 +1659,19 @@
             roiDisplay.innerText = ((annualRent / propertyValue) * 100).toFixed(2) + " %";
         }
 
-        // WHATSAPP REDIRECTION ENGINE
         function dispatchWhatsAppMessage() {
             let countryCode = document.getElementById('wa-country-code').value.replace(/[^0-9+]/g, '').trim();
             let phoneNumber = document.getElementById('wa-phone-number').value.replace(/[^0-9]/g, '').trim();
             let rawMessage = document.getElementById('wa-message').value;
 
-            if(!phoneNumber) {
+            if (!phoneNumber) {
                 alert("Please input a valid client mobile number.");
                 return;
             }
 
-            // Strip out any redundant '+' characters within the country code for API processing
             let cleanedCC = countryCode.startsWith('+') ? countryCode.substring(1) : countryCode;
             let finalTargetNumber = cleanedCC + phoneNumber;
             let deepLinkUrl = "https://api.whatsapp.com/send?phone=" + finalTargetNumber + "&text=" + encodeURIComponent(rawMessage);
-            
             window.open(deepLinkUrl, '_blank');
         }
     </script>
